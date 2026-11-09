@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "gyuri.menu",
-  "name": "My Omarchy menu",
+  "id": "Chider.menu",
+  "name": "Chider menu",
   "version": "1.0.0",
   "author": "Omarchy",
-  "description": "Quickshell-powered Omarchy command menu",
+  "description": "Quickshell-powered Chider command menu for Omarchy",
   "kinds": [
     "menu",
     "bar-widget"
@@ -15,8 +15,8 @@
     "barWidget": "BarWidget.qml"
   },
   "barWidget": {
-    "displayName": "My Omarchy menu",
-    "description": "Launches the Omarchy menu",
+    "displayName": "Chider menu",
+    "description": "Launches the Chider menu in Omarchy",
     "category": "Compositor",
     "allowMultiple": false
   },

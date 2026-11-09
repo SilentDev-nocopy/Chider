@@ -159,8 +159,8 @@ Item {
   readonly property string currentMenuTitle: root.dmenuActive
     ? root.dmenuPrompt
     : (root.activeMenu === "root"
-      ? "Omarchy"
-      : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || "Omarchy"))
+      ? "Chider"
+      : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || "Chider"))
   readonly property string currentMenuIcon: root.dmenuActive
     ? "󰍉"
     : (root.activeMenu === "root"
@@ -1886,7 +1886,7 @@ Item {
           Text {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            text: "OMARCHY"
+            text: "CHIDER"
             color: root.foreground
             opacity: 0.18
             font.family: root.fontFamily
