@@ -161,11 +161,6 @@ Item {
     : (root.activeMenu === "root"
       ? "Chider"
       : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || "Chider"))
-  readonly property string currentMenuIcon: root.dmenuActive
-    ? "󰍉"
-    : (root.activeMenu === "root"
-      ? "󰋜"
-      : ((root.currentMenuItem && root.currentMenuItem.icon) || "󰣇"))
   readonly property string breadcrumbText: {
     if (root.dmenuActive) return ""
     var catalog = root.items || ({})
@@ -893,7 +888,7 @@ Item {
     root.rebuildDisplay()
   }
 
-  function setActiveMenu(id, pushHistory, fromPointer) {
+  function setActiveMenu(id, pushHistory) {
     panel.freezeCardTop()
     if (!root.item(id)) id = "root"
     if (pushHistory && id !== root.activeMenu) root.navStack = root.navStack.concat([root.activeMenu])
@@ -901,8 +896,7 @@ Item {
     root.filterText = ""
     root.selectedIndex = 0
     root.cursorActive = true
-    if (fromPointer) pointerGate.allowInitialSample()
-    else root.disarmPointer()
+    root.disarmPointer()
     root.rebuildDisplay()
     root.invalidateVolatileProvider(id)
     root.loadProviderForMenu(id)
@@ -923,7 +917,7 @@ Item {
     return true
   }
 
-  function activateIndex(index, fromPointer) {
+  function activateIndex(index) {
     if (root.deleteConfirmOpen) return
     if (root.dmenuActive) {
       if (root.mode === "input") {
@@ -955,7 +949,7 @@ Item {
 
     var row = displayModel.get(index)
     if (row.kind === "menu" || row.kind === "link") {
-      root.setActiveMenu(row.target || row.itemId, true, fromPointer)
+      root.setActiveMenu(row.target || row.itemId, true)
     } else if (row.kind === "app") {
       var appId = row.appId
       var label = row.label
@@ -1477,28 +1471,8 @@ Item {
           width: parent.width
           height: root.titleHeight
 
-          Rectangle {
-            id: titleIcon
-            width: height
-            height: root.titleHeight
-            radius: Math.min(root.cornerRadius, Style.space(12))
-            color: Util.alpha(root.selectedText, 0.10)
-            border.width: 1
-            border.color: Util.alpha(root.border, 0.22)
-
-            Text {
-              anchors.centerIn: parent
-              text: root.currentMenuIcon
-              color: root.selectedText
-              font.family: root.fontFamily
-              font.pixelSize: Style.font.displayLarge
-              font.weight: Font.Medium
-            }
-          }
-
           Column {
-            anchors.left: titleIcon.right
-            anchors.leftMargin: Style.spacing.md
+            anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             spacing: Style.space(2)
@@ -1779,7 +1753,7 @@ Item {
                   if (row.disabled) return
                   root.cursorActive = true
                   root.selectedIndex = row.index
-                  root.activateIndex(row.index, true)
+                  root.activateIndex(row.index)
                 }
               }
             }
