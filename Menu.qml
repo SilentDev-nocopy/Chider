@@ -1203,7 +1203,12 @@ Item {
 
   PointerMoveGate {
     id: pointerGate
-    referenceItem: card
+    // Measured against the static backdrop, not the card: the card slides and
+    // scales in on open, and the list slides in on submenu entry. Measuring
+    // against the card made that content movement read as pointer movement,
+    // so a stationary mouse stole the selection from the top row as soon as
+    // the menu appeared under it.
+    referenceItem: backdrop
   }
 
   Connections {
@@ -1365,6 +1370,7 @@ Item {
     onTargetScreenChanged: { cardTop = -1; maxRowsHeight = -1 }
 
     Rectangle {
+      id: backdrop
       anchors.fill: parent
       color: root.scrim
       opacity: root.closing ? 0 : (panel.contentRevealed ? 1 : 0)
