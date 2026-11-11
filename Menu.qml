@@ -132,7 +132,12 @@ Item {
   readonly property int cornerRadius: Style.cornerRadius > 0 ? Style.cornerRadius : Style.space(16)
   property int contentMargin: Style.spacing.panelPadding
   property int headerHeight: Math.max(Style.space(38), Style.font.title + Style.spacing.controlPaddingY * 2)
-  property int titleHeight: Math.max(Style.space(46), Style.font.title + Style.font.bodySmall + Style.spacing.md)
+  // The debranded root menu carries no heading of its own, so the title
+  // block folds away whenever neither a title nor a breadcrumb is showing.
+  // Its zero-height slot keeps the Column's three gaps intact, which is
+  // exactly what chromeHeight has always counted.
+  readonly property bool titleBlockVisible: root.currentMenuTitle.length > 0 || root.breadcrumbText.length > 0
+  readonly property int titleHeight: root.titleBlockVisible ? Math.max(Style.space(46), Style.font.title + Style.font.bodySmall + Style.spacing.md) : 0
   property int footerHeight: Style.space(26)
   property int contentSpacing: Style.spacing.md
   // Title + search + list + footer, including the three Column gaps.
@@ -158,9 +163,7 @@ Item {
   }
   readonly property string currentMenuTitle: root.dmenuActive
     ? root.dmenuPrompt
-    : (root.activeMenu === "root"
-      ? "Chider"
-      : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || "Chider"))
+    : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || "")
   readonly property string breadcrumbText: {
     if (root.dmenuActive) return ""
     var catalog = root.items || ({})
@@ -1472,6 +1475,7 @@ Item {
           height: root.titleHeight
 
           Column {
+            visible: root.titleBlockVisible
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
@@ -1857,16 +1861,6 @@ Item {
             }
           }
 
-          Text {
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            text: "CHIDER"
-            color: root.foreground
-            opacity: 0.18
-            font.family: root.fontFamily
-            font.pixelSize: Style.font.caption
-            font.letterSpacing: Style.space(2)
-          }
         }
       }
     }
