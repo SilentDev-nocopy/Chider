@@ -161,9 +161,13 @@ Item {
     var catalog = root.items
     return catalog ? (catalog[root.activeMenu] || null) : null
   }
+  // Root shows no heading: the root row injected by the merge exists in the
+  // catalog, but its "Go" label is a search placeholder, not a title.
   readonly property string currentMenuTitle: root.dmenuActive
     ? root.dmenuPrompt
-    : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || "")
+    : (root.activeMenu === "root"
+      ? ""
+      : ((root.currentMenuItem && (root.currentMenuItem.title || root.currentMenuItem.label)) || ""))
   readonly property string breadcrumbText: {
     if (root.dmenuActive) return ""
     var catalog = root.items || ({})
